@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Blog Dark - IA</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cores principais (Design Dark Mode) */
+    :root {
+      --bg-principal: #121214;   /* Fundo geral escuro */
+      --bg-card: #1e1e24;        /* Fundo dos posts/cartões */
+      --texto-cor: #e1e1e6;      /* Texto legível (não branco puro) */
+      --texto-mutado: #a8a8b3;   /* Texto secundário/datas */
+      --destaque: #bb86fc;       /* Cor de destaque para links/botões */
+      --destaque-hover: #03dac6; /* Cor do hover */
+      --borda: #2d2d3a;          /* Borda sutil */
+    }
+
+    body {
+      background-color: var(--bg-principal);
+      color: var(--texto-cor);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* Cabeçalho */
+    header {
+      max-width: 800px;
+      margin: 0 auto 40px auto;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    header h1 {
+      color: #ffffff;
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--texto-mutado);
+    }
+
+    /* Container dos artigos */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Cartão do Post */
+    article.post {
+      background-color: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+      overflow: hidden; /* Importante para o float da imagem */
+    }
+
+    article.post:hover {
+      transform: translateY(-2px);
+      border-color: var(--destaque);
+    }
+
+    .post-data {
+      font-size: 0.85rem;
+      color: var(--texto-mutado);
+      margin-bottom: 8px;
+    }
+
+    .post-titulo {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* --- ESTILO DA IMAGEM ALINHADA AO TEXTO (IA) --- */
+    .post-imagem-lateral {
+      float: left; /* Alinha a imagem à esquerda */
+      width: 200px; /* Largura da imagem */
+      height: 200px; /* Altura igual para fazer o corte orgânico */
+      margin-right: 20px; /* Espaço entre a imagem e o texto */
+      margin-bottom: 10px; /* Espaço inferior */
+      object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+      
+      /* Efeito de Corte Orgânico/Vazado */
+      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      
+      /* Opcional: borda se quiser definir mais */
+      /* border: 2px solid var(--destaque); */
+    }
+
+    /* Responsividade para telas menores */
+    @media (max-width: 600px) {
+      .post-imagem-lateral {
+        float: none; /* Desativa o alinhamento lateral */
+        width: 100%; /* Imagem ocupa a largura total */
+        height: auto; /* Altura automática */
+        margin-right: 0;
+        margin-bottom: 20px;
+        clip-path: none; /* Remove o corte */
+        border-radius: 4px; /* Adiciona bordas arredondadas simples */
+      }
+    }
+    /* ----------------------------------------------- */
+
+    .post-resumo {
+      margin-bottom: 16px;
+    }
+
+    /* Links */
+    a {
+      color: var(--destaque);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: var(--destaque-hover);
+    }
+
+    /* Rodapé */
+    footer {
+      max-width: 800px;
+      margin: 40px auto 0 auto;
+      text-align: center;
+      color: var(--texto-mutado);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--borda);
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Meu Blog</h1>
+    <p>Pensamentos, artigos e novidades.</p>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="post-data">12 de Agosto de 2026</div>
+      <h2 class="post-titulo">A Revolução da Inteligência Artificial</h2>
+      
+      <img src="URL_DA_SUA_IMAGEM_DE_IA.jpg" alt="Representação visual de Inteligência Artificial" class="post-imagem-lateral">
+      
+      <p class="post-resumo">
+        A Inteligência Artificial (IA) está transformando rapidamente todos os aspectos da nossa sociedade. Desde a medicina até a arte, as novas capacidades computacionais estão redefinindo o que é possível. O impacto é inegável, e o futuro reserva avanços ainda mais impressionantes, trazendo tanto oportunidades incríveis quanto desafios éticos complexos que precisamos enfrentar coletivamente. O debate sobre como a IA deve ser implementada de forma responsável é crucial para garantir que seus benefícios sejam compartilhados por todos.
+      </p>
+      <a href="#">Ler mais &rarr;</a>
+    </article>
+
+    <article class="post">
+      <div class="post-data">10 de Agosto de 2026</div>
+      <h2 class="post-titulo">Por que usar cores escuras no fundo?</h2>
+      <p class="post-resumo">
+        Temas escuros reduzem o brilho da tela, ajudam na economia de bateria em telas OLED e proporcionam um visual moderno.
+      </p>
+      <a href="#">Ler mais &rarr;</a>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Meu Blog - Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
